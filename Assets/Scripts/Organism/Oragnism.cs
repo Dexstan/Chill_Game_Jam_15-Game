@@ -15,11 +15,6 @@ public class Oragnism : MonoBehaviour
     GameObject closestChemical;
     #endregion
 
-    void Update()
-    {
-
-    }
-
     void FixedUpdate()
     {
         influenceChemical?.ChemicalFunction(transform);
@@ -39,6 +34,11 @@ public class Oragnism : MonoBehaviour
         {
             if(Vector2.Distance(transform.position,obj.transform.position) < currentDistance)
             {
+                if(obj == null)
+                {
+                    chemicalsInRange.Remove(obj);
+                }
+
                 currentDistance = Vector2.Distance(transform.position,obj.transform.position);
                 closestChemical = obj;
             }
@@ -80,6 +80,10 @@ public class Oragnism : MonoBehaviour
         if (collision.CompareTag("Chemical"))
         {
             chemicalsInRange.Remove(collision.gameObject);
+            if(chemicalsInRange.Count <= 0)
+            { 
+                influenceChemical = null; 
+            }
         }
     }
 }
