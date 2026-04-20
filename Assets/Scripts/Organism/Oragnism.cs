@@ -17,10 +17,7 @@ public class Oragnism : MonoBehaviour
 
     void Update()
     {
-        if(chemicalsInRange.Count == 0 && influenceChemical != null)
-        {
-            influenceChemical = null;
-        }
+
     }
 
     void FixedUpdate()
@@ -30,6 +27,13 @@ public class Oragnism : MonoBehaviour
 
     void DetermineClosestChemical()
     {
+
+        if(chemicalsInRange.Count <= 0)
+        { 
+            influenceChemical = null; 
+            return;
+        }
+
         currentDistance = 10000;
         foreach(GameObject obj in chemicalsInRange)
         {
@@ -49,6 +53,7 @@ public class Oragnism : MonoBehaviour
             consumedChemical = collision.gameObject.GetComponent<IChemicalStrategy>();
             onConsume?.Invoke(consumedChemical, this.gameObject);
             //Test
+            influenceChemical = null;
             consumedChemical?.ChemicalConsumeFunction(transform);
             Destroy(collision.gameObject);
         }
@@ -59,6 +64,13 @@ public class Oragnism : MonoBehaviour
         if (collision.CompareTag("Chemical"))
         {
             chemicalsInRange.Add(collision.gameObject);
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D collision)
+    {
+        if(collision.gameObject.CompareTag("Chemical"))
+        {
             DetermineClosestChemical();
         }
     }
@@ -68,10 +80,6 @@ public class Oragnism : MonoBehaviour
         if (collision.CompareTag("Chemical"))
         {
             chemicalsInRange.Remove(collision.gameObject);
-            if(chemicalsInRange != null && influenceChemical != null)
-            {
-                DetermineClosestChemical();
-            }
         }
     }
 }
