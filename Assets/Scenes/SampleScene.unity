@@ -763,6 +763,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6200000, guid: 553df4e9d9b6a3c449cc9d113f966517, type: 2}
     - target: {fileID: 5694187680517163659, guid: c768ad1e5d17fc34d9d1c0d4ccace983, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5694187680517163659, guid: c768ad1e5d17fc34d9d1c0d4ccace983, type: 3}
+      propertyPath: m_SleepingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5694187680517163659, guid: c768ad1e5d17fc34d9d1c0d4ccace983, type: 3}
       propertyPath: m_LinearDamping
       value: 0.1
       objectReference: {fileID: 0}
