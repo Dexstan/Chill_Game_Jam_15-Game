@@ -143,7 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e6aea692f9982e4fabf6fe7e717364c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chemical_MoveToward
-  potency: 100
+  influencePotency: 80
+  consumptionPotency: 10
 --- !u!50 &-4934078665739805860
 Rigidbody2D:
   serializedVersion: 5

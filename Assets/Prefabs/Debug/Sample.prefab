@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 834477983147455725}
   m_Layer: 0
   m_Name: Sample
-  m_TagString: Sample
+  m_TagString: Organism
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
