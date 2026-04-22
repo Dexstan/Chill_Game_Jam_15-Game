@@ -1,15 +1,17 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-public class Orgnasim : MonoBehaviour
+public enum OrgansimType { Sample, Pathogen, Mutualist, Detritivore }
+
+public class Organism : MonoBehaviour
 {
     IChemicalStrategy influenceChemical;
     IChemicalStrategy consumedChemical;
     List<GameObject> chemicalsInRange = new List<GameObject>();
 
     public static Action<IChemicalStrategy, GameObject, GameObject> onConsume;
+    public static Action<Organism, Organism> onContact;
 
     [SerializeField] float size = 1;
     public GenePool genePool;
@@ -21,7 +23,7 @@ public class Orgnasim : MonoBehaviour
 
     void Start()
     {
-        transform.localScale *= 1 +(size * 0.1f);
+        ClampOrganismSize();
     }
 
     #region Cached Values
@@ -35,12 +37,26 @@ public class Orgnasim : MonoBehaviour
         influenceChemical?.ChemicalFunction(transform,rb2D);
     }
 
-    public void IncreaseSize()
+    public void IncreaseSize(float sizeIncrease, bool setSize)
     {
-        size += 1;
-        transform.localScale = transform.localScale * 1.1f;
-        //test
-        Debug.Log(size);
+        if (setSize)
+        {
+            size = sizeIncrease;
+        } 
+        else
+        {
+            size += sizeIncrease;
+        }
+
+        ClampOrganismSize();
+        
+    }
+
+    void ClampOrganismSize()
+    {
+        transform.localScale = new Vector2(
+        Mathf.Clamp(transform.localScale.x * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize), 
+        Mathf.Clamp(transform.localScale.y * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize));
     }
 
     public float GetOrganismSize()
@@ -59,7 +75,7 @@ public class Orgnasim : MonoBehaviour
         currentDistance = 10000;
         foreach(GameObject obj in chemicalsInRange)
         {
-            if (genePool.interactableChemicals.Contains(obj.GetComponent<IChemicalStrategy>().currentChemical) || obj == null)
+            if  (!genePool.FilterChemical(obj.GetComponent<IChemicalStrategy>().currentChemical) || obj == null)
             {
                 continue;
             }
@@ -73,30 +89,19 @@ public class Orgnasim : MonoBehaviour
         influenceChemical = closestChemical?.GetComponent<IChemicalStrategy>();
     }
 
- // SAME SIZE NOT HANDLED
-    void ConsumeOrganism(Orgnasim orgnasim)
-    {
-        if(orgnasim.GetOrganismSize() < size)
-        {
-            Destroy(orgnasim.gameObject);
-            IncreaseSize();
-        } 
-    }
-
     void ConsumeChemical(IChemicalStrategy chemicalStrategy, GameObject chemical)
     {
         influenceChemical = null;
         onConsume?.Invoke(chemicalStrategy, this.gameObject, chemical);
     }
 
-
-
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Chemical"))
         {
             consumedChemical = collision.gameObject.GetComponent<IChemicalStrategy>();
-            if (!genePool.interactableChemicals.Contains(consumedChemical.currentChemical))
+
+            if (genePool.FilterChemical(consumedChemical.currentChemical))
             {
                 ConsumeChemical(consumedChemical, collision.gameObject);
             }
@@ -104,8 +109,11 @@ public class Orgnasim : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Organism"))
         {
-            Orgnasim orgnasim = collision.gameObject.GetComponent<Orgnasim>();
-            ConsumeOrganism(orgnasim);
+            if (transform.root.GetInstanceID() > collision.transform.root.GetInstanceID())
+                return;
+ 
+
+            onContact?.Invoke(collision.gameObject.GetComponent<Organism>(), this);
         }
     }
 

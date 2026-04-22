@@ -1,9 +1,9 @@
 
 using UnityEngine;
-
+public enum ChemicalType { Movement, Test}
 public interface IChemicalStrategy
 {
-    Chemcials currentChemical { get; set; }
+    ChemicalType currentChemical { get; }
     void ChemicalFunction(Transform transform, Rigidbody2D rigidbody2D);
     void ChemicalConsumeFunction(Transform transform);
 }

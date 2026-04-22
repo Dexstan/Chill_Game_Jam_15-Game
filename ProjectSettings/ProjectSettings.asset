@@ -902,8 +902,8 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Chill_Game_Jam_15-Game
-  metroPackageVersion: 
+  metroPackageName: ChillGameJam15-Game
+  metroPackageVersion: 1.0.0.0
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
@@ -911,7 +911,7 @@ PlayerSettings:
   metroCertificateNotAfter: 0000000000000000
   metroApplicationDescription: Chill_Game_Jam_15-Game
   wsaImages: {}
-  metroTileShortName: 
+  metroTileShortName: ChillJam15-Game
   metroTileShowName: 0
   metroMediumTileShowName: 0
   metroLargeTileShowName: 0
@@ -980,7 +980,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: dbfcaad8-95f7-4a4c-ad1d-24e4880710cf
   framebufferDepthMemorylessMode: 0

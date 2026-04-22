@@ -10,7 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a9901a3e6b1613047893ba217de4638d, type: 3}
-  m_Name: Enemy
+  m_Name: Mutualist
   m_EditorClassIdentifier: Assembly-CSharp::GenePool
-  size: 0
-  interactableChemicals: 0000000001000000
+  organsimType: 2
+  ignoreChemicals: 00000000
+  symbiosisScaleFactor: 1
+  scaleMultiplier: 0.1
+  maxSize: 5

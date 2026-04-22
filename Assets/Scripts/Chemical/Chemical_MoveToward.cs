@@ -5,8 +5,9 @@ public class Chemical_MoveToward : MonoBehaviour, IChemicalStrategy
 
     [SerializeField] float influencePotency = 100;
     [SerializeField] float consumptionPotency = 50;
+    [SerializeField] ChemicalType chemicalType;
     Vector2 moveDirection;
-    Chemcials IChemicalStrategy.currentChemical { get => Chemcials.Move_Toward; set => throw new System.NotImplementedException(); }
+    ChemicalType IChemicalStrategy.currentChemical { get => chemicalType; }
 
     public void ChemicalFunction(Transform transform, Rigidbody2D rigidbody2D)
     {
