@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GenePool
   organsimType: 1
   ignoreChemicals: 00000000
-  symbiosisScaleFactor: 1
+  symbiosisScaleFactor: 0.05
   scaleMultiplier: 0.1
-  maxSize: 2
-  scaleLarpSpeed: 0.005
+  maxSize: 1.7
+  scaleLarpSpeed: 1
   rotationSpeed: 70
+  chemicalDetectionArea: 1.5

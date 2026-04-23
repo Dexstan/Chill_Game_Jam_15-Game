@@ -20,6 +20,7 @@ public class Organism : MonoBehaviour
     float currentDistance;
     GameObject closestChemical;
     Rigidbody2D rb2D;
+    public CircleCollider2D triggerRange;
     Vector2 sizeHolder;
     Vector2 direction;
     float angle;
@@ -29,6 +30,7 @@ public class Organism : MonoBehaviour
     void Awake()
     {
         rb2D = GetComponent<Rigidbody2D>();
+        triggerRange.radius = genePool.chemicalDetectionArea;
     }
 
     void Start()
@@ -70,8 +72,8 @@ public class Organism : MonoBehaviour
     void ClampOrganismSize()
     {
         sizeHolder = new Vector2(
-        Mathf.Clamp(transform.localScale.x * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize), 
-        Mathf.Clamp(transform.localScale.y * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize));
+        Mathf.Clamp(transform.localScale.x + genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize), 
+        Mathf.Clamp(transform.localScale.y + genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize));
         transform.localScale = Vector2.Lerp(transform.localScale, sizeHolder, genePool.scaleLarpSpeed);
     }
 

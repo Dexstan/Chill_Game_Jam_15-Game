@@ -1,0 +1,21 @@
+using UnityEngine;
+
+public class Chemical_MoveAway : MonoBehaviour, IChemicalStrategy
+{
+    [SerializeField] float influencePotency = 100;
+    [SerializeField] float consumptionPotency = 50;
+    [SerializeField] ChemicalType chemicalType;
+    Vector2 moveDirection;
+    ChemicalType IChemicalStrategy.currentChemical { get => chemicalType; }
+
+    public void ChemicalFunction(Transform transform, Rigidbody2D rigidbody2D)
+    {
+        moveDirection = transform.position - this.transform.position;
+        rigidbody2D.AddForce(moveDirection.normalized * influencePotency * Time.deltaTime , ForceMode2D.Force); //Optimizuj
+    }
+
+    public void ChemicalConsumeFunction(Transform transform)
+    {
+        transform.GetComponent<Rigidbody2D>().AddForce(moveDirection.normalized * consumptionPotency * Time.deltaTime , ForceMode2D.Impulse);
+    }
+}
