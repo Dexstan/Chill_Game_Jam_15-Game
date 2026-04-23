@@ -16,4 +16,6 @@ MonoBehaviour:
   ignoreChemicals: 00000000
   symbiosisScaleFactor: 1
   scaleMultiplier: 0.1
-  maxSize: 5
+  maxSize: 10
+  scaleLarpSpeed: 0.005
+  rotationSpeed: 70

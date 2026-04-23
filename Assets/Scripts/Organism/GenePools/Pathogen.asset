@@ -17,3 +17,5 @@ MonoBehaviour:
   symbiosisScaleFactor: 1
   scaleMultiplier: 0.1
   maxSize: 2
+  scaleLarpSpeed: 0.005
+  rotationSpeed: 70

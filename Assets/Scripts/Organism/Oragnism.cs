@@ -16,6 +16,16 @@ public class Organism : MonoBehaviour
     [SerializeField] float size = 1;
     public GenePool genePool;
 
+    #region Cached Values
+    float currentDistance;
+    GameObject closestChemical;
+    Rigidbody2D rb2D;
+    Vector2 sizeHolder;
+    Vector2 direction;
+    float angle;
+    Quaternion targetRotation;
+    #endregion
+
     void Awake()
     {
         rb2D = GetComponent<Rigidbody2D>();
@@ -26,11 +36,16 @@ public class Organism : MonoBehaviour
         ClampOrganismSize();
     }
 
-    #region Cached Values
-    float currentDistance;
-    GameObject closestChemical;
-    Rigidbody2D rb2D;
-    #endregion
+    void Update()
+    {
+        if(influenceChemical != null)
+        {
+            direction = closestChemical.transform.position - transform.position;
+            angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            targetRotation = Quaternion.Euler(0, 0, angle - 90f);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, genePool.rotationSpeed * Time.deltaTime);
+        }
+    }
 
     void FixedUpdate()
     {
@@ -54,9 +69,10 @@ public class Organism : MonoBehaviour
 
     void ClampOrganismSize()
     {
-        transform.localScale = new Vector2(
+        sizeHolder = new Vector2(
         Mathf.Clamp(transform.localScale.x * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize), 
         Mathf.Clamp(transform.localScale.y * genePool.symbiosisScaleFactor + (size * genePool.scaleMultiplier),0,genePool.maxSize));
+        transform.localScale = Vector2.Lerp(transform.localScale, sizeHolder, genePool.scaleLarpSpeed);
     }
 
     public float GetOrganismSize()
@@ -75,7 +91,7 @@ public class Organism : MonoBehaviour
         currentDistance = 10000;
         foreach(GameObject obj in chemicalsInRange)
         {
-            if  (!genePool.FilterChemical(obj.GetComponent<IChemicalStrategy>().currentChemical) || obj == null)
+            if  (obj == null)
             {
                 continue;
             }
@@ -86,7 +102,7 @@ public class Organism : MonoBehaviour
                 closestChemical = obj;
             }
         }
-        influenceChemical = closestChemical?.GetComponent<IChemicalStrategy>();
+        influenceChemical = closestChemical.GetComponent<IChemicalStrategy>();
     }
 
     void ConsumeChemical(IChemicalStrategy chemicalStrategy, GameObject chemical)
@@ -121,7 +137,10 @@ public class Organism : MonoBehaviour
     {
         if (collision.CompareTag("Chemical"))
         {
-            chemicalsInRange.Add(collision.gameObject);   
+            if(genePool.FilterChemical(collision.GetComponent<IChemicalStrategy>().currentChemical))
+            {
+                chemicalsInRange.Add(collision.gameObject);   
+            }
         }
     }
 
