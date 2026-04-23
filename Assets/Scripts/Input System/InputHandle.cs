@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 public class InputHandle : MonoBehaviour
 {
 
-    [SerializeField] GameObject spawnObject;
+    [SerializeField] GameObject moveChemical;
+    [SerializeField] GameObject awayChemical;
 
     Camera cam;
     Vector3 mousePostion;
@@ -21,9 +22,18 @@ public class InputHandle : MonoBehaviour
     {
         if (context.performed)
         {
-            Instantiate(spawnObject, GetMousePostion(), quaternion.identity);
+            Instantiate(moveChemical, GetMousePostion(), quaternion.identity);
         }
     }
+
+    public void AwayChemcial(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            Instantiate(awayChemical, GetMousePostion(), quaternion.identity);
+        }
+    }
+
 
     Vector3 GetMousePostion()
     {

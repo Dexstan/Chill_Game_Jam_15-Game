@@ -258,7 +258,7 @@ PrefabInstance:
     - target: {fileID: 5055639950374061958, guid: c768ad1e5d17fc34d9d1c0d4ccace983,
         type: 3}
       propertyPath: size
-      value: 100
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5055639950374061958, guid: c768ad1e5d17fc34d9d1c0d4ccace983,
         type: 3}
@@ -458,10 +458,50 @@ PrefabInstance:
       propertyPath: m_Name
       value: Input Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: spawnObject
+      value: 
+      objectReference: {fileID: 6293256639421120597, guid: 66669690d067c56468fa12b152463b7d,
+        type: 3}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: awayChemical
+      value: 
+      objectReference: {fileID: 7579465821218603348, guid: d8813db5967ae804cb819a7355d9ff21,
+        type: 3}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: moveChemical
+      value: 
+      objectReference: {fileID: 6293256639421120597, guid: 66669690d067c56468fa12b152463b7d,
+        type: 3}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: SelectedObject
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: spawnObject.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: 'spawnObject.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6293256639421120597, guid: 66669690d067c56468fa12b152463b7d,
+        type: 3}
+    - target: {fileID: 7575829400726066376, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: 'spawnObject.Array.data[1]'
+      value: 
+      objectReference: {fileID: 7579465821218603348, guid: d8813db5967ae804cb819a7355d9ff21,
+        type: 3}
     - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
         type: 3}
-      propertyPath: m_DefaultActionMap
-      value: df70fa95-8a34-4494-b137-73ab6b9c7d37
+      propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AwayChemcial
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8730,6 +8770,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6281981304039198588, guid: f00f6ac5d0f812c4785aa6c2da1ad39a,
+        type: 3}
+      propertyPath: size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7642523842625059874, guid: f00f6ac5d0f812c4785aa6c2da1ad39a,
         type: 3}
       propertyPath: m_Name
@@ -9179,7 +9224,7 @@ Transform:
   m_GameObject: {fileID: 1808665520}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0.97, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9329,6 +9374,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6281981304039198588, guid: f00f6ac5d0f812c4785aa6c2da1ad39a,
+        type: 3}
+      propertyPath: size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7642523842625059874, guid: f00f6ac5d0f812c4785aa6c2da1ad39a,
         type: 3}
       propertyPath: m_Name

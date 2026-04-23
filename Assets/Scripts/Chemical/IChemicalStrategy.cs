@@ -1,6 +1,6 @@
 
 using UnityEngine;
-public enum ChemicalType { Movement, Test}
+public enum ChemicalType { Movement, Away, Test}
 public interface IChemicalStrategy
 {
     ChemicalType currentChemical { get; }
