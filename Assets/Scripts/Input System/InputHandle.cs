@@ -1,9 +1,14 @@
 using System;
 using System.Collections;
+using JetBrains.Annotations;
+
+//using System.Numerics;
 using Microsoft.Unity.VisualStudio.Editor;
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class InputHandle : MonoBehaviour
 {
@@ -12,11 +17,18 @@ public class InputHandle : MonoBehaviour
     [SerializeField] GameObject[] chemicalsTool;
     [SerializeField] LayerMask unSpawnableLayer;
 
+    private Vector2 Movement;
+
     public GameObject moveImage;
     public GameObject awayImage; 
     [SerializeField] float cooldownTime = 2f;
     bool canSpawnChemical = true;
 
+    //bool is_held = false;
+
+    public Grid grid;
+
+    
     Camera cam;
     Vector3 mousePostion;
     Vector3 mouseWorldPostion;
@@ -24,6 +36,7 @@ public class InputHandle : MonoBehaviour
     void Awake()
     {
         cam = Camera.main;
+        
     }
 
     public void ChangeTool()
@@ -100,4 +113,32 @@ public class InputHandle : MonoBehaviour
         yield return new WaitForSecondsRealtime(cooldownTime);
         canSpawnChemical = true;
     }
+
+    //public float x1;
+    //public float x2;
+    //public float y1;
+    //public float y2;
+
+    public void Update()
+    {
+        Vector3 v = Movement;
+        grid.transform.position += -v * 10 * Time.deltaTime;  
+        //grid.transform.position = Mathf.Clamp (grid.transform.position,(x1,y2))
+    } 
+    public void MoveLens(InputAction.CallbackContext context)
+    {
+        
+        Movement = context.ReadValue<Vector2>();
+        
+        
+    }
+
+    /*
+    //Trazi odziv iz BoundsCollision skripte koja je na Bounds objektu
+    public void HandleCollision (Collision2D collision)
+    {
+        collided = true;
+        Debug.Log(collided);
+    }
+    */
 }
