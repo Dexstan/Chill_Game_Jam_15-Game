@@ -1,12 +1,11 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class enemy_script : MonoBehaviour
 {
     private Vector2 target;
-
     public Vector2 target1;
-
     public Vector2 target2;
     NavMeshAgent agent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,5 +33,12 @@ public class enemy_script : MonoBehaviour
         }
 
         agent.SetDestination(target);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.DrawSphere(target,0.1f);
+        Gizmos.DrawSphere(target1,0.1f);
+        Gizmos.DrawSphere(target2,0.1f);
     }
 }

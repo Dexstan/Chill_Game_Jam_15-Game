@@ -25,11 +25,13 @@ public class Organism : MonoBehaviour
     Vector2 direction;
     float angle;
     Quaternion targetRotation;
+    Animator animator;
     #endregion
 
     void Awake()
     {
         rb2D = GetComponent<Rigidbody2D>();
+        animator = transform.GetChild(0).GetComponent<Animator>();
         triggerRange.radius = genePool.chemicalDetectionArea;
     }
 
@@ -105,6 +107,14 @@ public class Organism : MonoBehaviour
             }
         }
         influenceChemical = closestChemical.GetComponent<IChemicalStrategy>();
+        if(influenceChemical != null)
+        {
+            animator.SetBool("Influenced", true);
+        }
+        else
+        {
+            animator.SetBool("Influenced", false);
+        }
     }
 
     void ConsumeChemical(IChemicalStrategy chemicalStrategy, GameObject chemical)
@@ -122,6 +132,8 @@ public class Organism : MonoBehaviour
             if (genePool.FilterChemical(consumedChemical.currentChemical))
             {
                 ConsumeChemical(consumedChemical, collision.gameObject);
+                animator.SetBool("Influenced", false);
+                animator.SetTrigger("Consume");
             }
         }
 

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Mutualist
   m_EditorClassIdentifier: Assembly-CSharp::GenePool
   organsimType: 2
-  ignoreChemicals: 
+  ignoreChemicals: 0000000001000000
   symbiosisScaleFactor: 0.05
   scaleMultiplier: 0.1
-  maxSize: 4
+  maxSize: 5
   scaleLarpSpeed: 1
   rotationSpeed: 70
   chemicalDetectionArea: 1.5

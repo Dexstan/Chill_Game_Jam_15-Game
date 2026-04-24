@@ -10,6 +10,7 @@ public class InputHandle : MonoBehaviour
 
     [SerializeField] GameObject currentTool;
     [SerializeField] GameObject[] chemicalsTool;
+    [SerializeField] LayerMask unSpawnableLayer;
 
     public GameObject moveImage;
     public GameObject awayImage; 
@@ -52,8 +53,16 @@ public class InputHandle : MonoBehaviour
                 return;
             }
 
+            Collider2D hit = Physics2D.OverlapPoint(GetMousePostion(), unSpawnableLayer);
+
+            if(hit != null)
+            {
+                return;
+            }
+
             Instantiate(currentTool, GetMousePostion(), quaternion.identity);
             cooldown = StartCoroutine(ChemicalSpawnCooldown());
+
         }
     }
 
