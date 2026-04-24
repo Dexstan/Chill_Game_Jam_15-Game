@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+using Microsoft.Unity.VisualStudio.Editor;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,8 +8,13 @@ using UnityEngine.InputSystem;
 public class InputHandle : MonoBehaviour
 {
 
-    [SerializeField] GameObject moveChemical;
-    [SerializeField] GameObject awayChemical;
+    [SerializeField] GameObject currentTool;
+    [SerializeField] GameObject[] chemicalsTool;
+
+    public GameObject moveImage;
+    public GameObject awayImage; 
+    [SerializeField] float cooldownTime = 2f;
+    bool canSpawnChemical = true;
 
     Camera cam;
     Vector3 mousePostion;
@@ -17,12 +25,35 @@ public class InputHandle : MonoBehaviour
         cam = Camera.main;
     }
 
+    public void ChangeTool()
+    {
+
+        if(currentTool == chemicalsTool[0])
+        {
+            moveImage.SetActive(false);
+            awayImage.SetActive(true);
+            currentTool = chemicalsTool[1];
+        }
+        else
+        {
+            moveImage.SetActive(true);
+            awayImage.SetActive(false);
+            currentTool = chemicalsTool[0];
+        }
+    }
+
     //Class to be expanded Test Setup
     public void SpawnChemical(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            Instantiate(moveChemical, GetMousePostion(), quaternion.identity);
+            if (!canSpawnChemical)
+            {
+                return;
+            }
+
+            Instantiate(currentTool, GetMousePostion(), quaternion.identity);
+            cooldown = StartCoroutine(ChemicalSpawnCooldown());
         }
     }
 
@@ -30,7 +61,16 @@ public class InputHandle : MonoBehaviour
     {
         if (context.performed)
         {
-            Instantiate(awayChemical, GetMousePostion(), quaternion.identity);
+            RaycastHit2D ray = Physics2D.CircleCast(GetMousePostion(), 0.3f, Vector2.zero);
+            if(!ray)
+            {
+                return;
+            }
+
+            if (ray.transform.gameObject.CompareTag("Chemical"))
+            {
+                Destroy(ray.transform.gameObject);
+            }
         }
     }
 
@@ -41,5 +81,14 @@ public class InputHandle : MonoBehaviour
         mouseWorldPostion = cam.ScreenToWorldPoint(mousePostion);
         mouseWorldPostion.z = 0f;
         return mouseWorldPostion;
+    }
+
+    Coroutine cooldown;
+
+    IEnumerator ChemicalSpawnCooldown()
+    {
+        canSpawnChemical = false;
+        yield return new WaitForSecondsRealtime(cooldownTime);
+        canSpawnChemical = true;
     }
 }

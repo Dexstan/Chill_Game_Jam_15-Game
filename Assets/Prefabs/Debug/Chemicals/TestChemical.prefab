@@ -145,6 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chemical_MoveToward
   influencePotency: 80
   consumptionPotency: 10
+  chemicalType: 0
 --- !u!50 &-4934078665739805860
 Rigidbody2D:
   serializedVersion: 5
