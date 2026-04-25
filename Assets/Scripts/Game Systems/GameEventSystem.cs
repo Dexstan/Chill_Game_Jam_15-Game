@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 
 public class GameEventSystem : MonoBehaviour
 {
@@ -34,6 +36,7 @@ public class GameEventSystem : MonoBehaviour
         if(contactType.TryGetValue(key, out var action))
         {
             action.Invoke(orgA, orgB);
+            Debug.Log(action.GetMethodInfo());
         }
     }
 

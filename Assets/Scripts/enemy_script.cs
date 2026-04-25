@@ -4,9 +4,9 @@ using UnityEngine.AI;
 
 public class enemy_script : MonoBehaviour
 {
-    private Vector2 target;
-    public Vector2 target1;
-    public Vector2 target2;
+    private Vector2 currentTarget;
+    public Vector2[] waypoints;
+    int nextWaypoint = 1;
     NavMeshAgent agent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,31 +14,44 @@ public class enemy_script : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
-        target = target1;
+        currentTarget = waypoints[0];
     }
 
     // Update is called once per frame
     void Update()
     {
         //Debug.Log(transform.position+"   "+target);
-        Debug.Log(Vector3.Distance(transform.position, target));
-        if (Vector3.Distance(transform.position, target1) < 1f)
+
+        if (Vector3.Distance(transform.position, currentTarget) < 1f)
         {
-            Debug.Log("stigao1");
-            target = target2;
-        }
-        else if (Vector3.Distance(transform.position, target2) < 1f)
-        {
-            target = target1;
+            Debug.Log("Waypoint Reached");
+            currentTarget = waypoints[nextWaypoint];
+            nextWaypoint++;
         }
 
-        agent.SetDestination(target);
+        if(nextWaypoint == waypoints.Length)
+        {
+            nextWaypoint = 0;
+        }
+
+        agent.SetDestination(currentTarget);
     }
 
     void OnDrawGizmos()
     {
-        Gizmos.DrawSphere(target,0.1f);
-        Gizmos.DrawSphere(target1,0.1f);
-        Gizmos.DrawSphere(target2,0.1f);
+        if(waypoints == null)
+            return;
+
+        foreach(Vector2 waypoint in waypoints)
+        {
+            if(waypoint == currentTarget)
+            {
+                Gizmos.DrawSphere(waypoint,0.3f);
+            }
+            else
+            {
+                Gizmos.DrawSphere(waypoint,0.1f);
+            }
+        }
     }
 }
