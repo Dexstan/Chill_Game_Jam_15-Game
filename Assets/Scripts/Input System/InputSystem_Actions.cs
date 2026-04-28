@@ -138,7 +138,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Placeholder 2"",
+                    ""name"": ""ChangeTool"",
                     ""type"": ""Button"",
                     ""id"": ""f1ba0d36-48eb-4cd5-b651-1c94a6531f70"",
                     ""expectedControlType"": """",
@@ -468,7 +468,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Placeholder 2"",
+                    ""action"": ""ChangeTool"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -479,7 +479,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
-                    ""action"": ""Placeholder 2"",
+                    ""action"": ""ChangeTool"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -490,7 +490,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""XR"",
-                    ""action"": ""Placeholder 2"",
+                    ""action"": ""ChangeTool"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1160,7 +1160,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Select = m_Player.FindAction("Select", throwIfNotFound: true);
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Placeholder1 = m_Player.FindAction("Placeholder 1", throwIfNotFound: true);
-        m_Player_Placeholder2 = m_Player.FindAction("Placeholder 2", throwIfNotFound: true);
+        m_Player_ChangeTool = m_Player.FindAction("ChangeTool", throwIfNotFound: true);
         m_Player_Placeholder3 = m_Player.FindAction("Placeholder 3", throwIfNotFound: true);
         m_Player_Placeholder4 = m_Player.FindAction("Placeholder 4", throwIfNotFound: true);
         m_Player_Placeholder5 = m_Player.FindAction("Placeholder 5", throwIfNotFound: true);
@@ -1262,7 +1262,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Select;
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Placeholder1;
-    private readonly InputAction m_Player_Placeholder2;
+    private readonly InputAction m_Player_ChangeTool;
     private readonly InputAction m_Player_Placeholder3;
     private readonly InputAction m_Player_Placeholder4;
     private readonly InputAction m_Player_Placeholder5;
@@ -1298,9 +1298,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Placeholder1 => m_Wrapper.m_Player_Placeholder1;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Placeholder2".
+        /// Provides access to the underlying input action "Player/ChangeTool".
         /// </summary>
-        public InputAction @Placeholder2 => m_Wrapper.m_Player_Placeholder2;
+        public InputAction @ChangeTool => m_Wrapper.m_Player_ChangeTool;
         /// <summary>
         /// Provides access to the underlying input action "Player/Placeholder3".
         /// </summary>
@@ -1354,9 +1354,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Placeholder1.started += instance.OnPlaceholder1;
             @Placeholder1.performed += instance.OnPlaceholder1;
             @Placeholder1.canceled += instance.OnPlaceholder1;
-            @Placeholder2.started += instance.OnPlaceholder2;
-            @Placeholder2.performed += instance.OnPlaceholder2;
-            @Placeholder2.canceled += instance.OnPlaceholder2;
+            @ChangeTool.started += instance.OnChangeTool;
+            @ChangeTool.performed += instance.OnChangeTool;
+            @ChangeTool.canceled += instance.OnChangeTool;
             @Placeholder3.started += instance.OnPlaceholder3;
             @Placeholder3.performed += instance.OnPlaceholder3;
             @Placeholder3.canceled += instance.OnPlaceholder3;
@@ -1392,9 +1392,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Placeholder1.started -= instance.OnPlaceholder1;
             @Placeholder1.performed -= instance.OnPlaceholder1;
             @Placeholder1.canceled -= instance.OnPlaceholder1;
-            @Placeholder2.started -= instance.OnPlaceholder2;
-            @Placeholder2.performed -= instance.OnPlaceholder2;
-            @Placeholder2.canceled -= instance.OnPlaceholder2;
+            @ChangeTool.started -= instance.OnChangeTool;
+            @ChangeTool.performed -= instance.OnChangeTool;
+            @ChangeTool.canceled -= instance.OnChangeTool;
             @Placeholder3.started -= instance.OnPlaceholder3;
             @Placeholder3.performed -= instance.OnPlaceholder3;
             @Placeholder3.canceled -= instance.OnPlaceholder3;
@@ -1740,12 +1740,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPlaceholder1(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Placeholder 2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "ChangeTool" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPlaceholder2(InputAction.CallbackContext context);
+        void OnChangeTool(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Placeholder 3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

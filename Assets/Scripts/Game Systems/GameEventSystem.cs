@@ -84,12 +84,29 @@ public class GameEventSystem : MonoBehaviour
             orgA.IncreaseSize(newSizeB, false);
             return;
         }
-        else if (newSizeA < newSizeB || newSizeA == newSizeB)
+
+        if (newSizeA < newSizeB)
         {
             Destroy(orgA.gameObject);
             orgB.IncreaseSize(newSizeA, false);
             return;
+        } 
+        
+        if(newSizeA == newSizeB)
+        {
+            if(orgA.genePool.organsimType == OrgansimType.Sample)
+            {
+                Destroy(orgA.gameObject);
+                orgB.IncreaseSize(newSizeA, false);
+                return;
+            }
+            else
+            {
+                Destroy(orgB.gameObject);
+                orgA.IncreaseSize(newSizeB, false);
+            }
         }
+
     }
 
     static void Split(Organism orgA, Organism orgB)

@@ -1173,8 +1173,43 @@ PrefabInstance:
         type: 3}
     - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
         type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 839631382}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: AwayChemcial
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeTool
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: InputHandle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015635943117394120, guid: 6ef515ad72658124f8c68b1782695a4d,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
