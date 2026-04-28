@@ -60,8 +60,16 @@ public class GameEventSystem : MonoBehaviour
     static void Symbiosis(Organism orgA, Organism orgB)
     {
         float newSize = orgA.GetOrganismSize() + orgB.GetOrganismSize();
-        Destroy(orgB.gameObject);
-        orgA.IncreaseSize(newSize, true);
+        if(orgA.transform.localScale.x > orgB.transform.localScale.x)
+        {
+            Destroy(orgB.gameObject);
+            orgA.IncreaseSize(newSize, true);
+        }
+        else
+        {
+            Destroy(orgA.gameObject);
+            orgB.IncreaseSize(newSize, true);
+        }
     }
 
     //Bigger Size Win

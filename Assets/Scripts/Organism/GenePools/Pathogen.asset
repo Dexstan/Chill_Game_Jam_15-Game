@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Pathogen
   m_EditorClassIdentifier: Assembly-CSharp::GenePool
   organsimType: 1
-  ignoreChemicals: 00000000
-  symbiosisScaleFactor: 0.05
+  ignoreChemicals: 0000000001000000
+  symbiosisScaleFactor: 0
   scaleMultiplier: 0.1
   maxSize: 1.7
   scaleLarpSpeed: 1

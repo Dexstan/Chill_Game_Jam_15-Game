@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 
 //using System.Numerics;
 using Microsoft.Unity.VisualStudio.Editor;
+using NUnit.Framework;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
@@ -23,20 +24,20 @@ public class InputHandle : MonoBehaviour
     public GameObject awayImage; 
     [SerializeField] float cooldownTime = 2f;
     bool canSpawnChemical = true;
+    [SerializeField] float CameraSpeed;
 
     //bool is_held = false;
+    //public Grid grid;
 
-    public Grid grid;
-
-    
+    bool isMoving;
+    Vector3 moveDirection;
     Camera cam;
     Vector3 mousePostion;
     Vector3 mouseWorldPostion;
 
     void Awake()
     {
-        cam = Camera.main;
-        
+        cam = Camera.main; 
     }
 
     public void ChangeTool()
@@ -121,16 +122,23 @@ public class InputHandle : MonoBehaviour
 
     public void Update()
     {
-        Vector3 v = Movement;
-        grid.transform.position += -v * 10 * Time.deltaTime;  
+        moveDirection = new Vector3(Movement.x, Movement.y, 0);
+        cam.transform.position += moveDirection * CameraSpeed * Time.deltaTime; 
+
         //grid.transform.position = Mathf.Clamp (grid.transform.position,(x1,y2))
     } 
+    
     public void MoveLens(InputAction.CallbackContext context)
     {
-        
-        Movement = context.ReadValue<Vector2>();
-        
-        
+        if (context.performed)
+        {
+            Movement = context.ReadValue<Vector2>();
+        }
+
+        if (context.canceled)
+        {
+            Movement = Vector2.zero;
+        }
     }
 
     /*
